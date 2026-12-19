@@ -11,7 +11,7 @@ with sync_playwright() as p:
     kw = {'proxy': {'server': os.environ['HTTPS_PROXY']}} if PAGE.startswith('http') and os.environ.get('HTTPS_PROXY') else {}
     VW, VH = (int(x) for x in os.environ.get('VIEWPORT', '1100x760').split('x'))
     b = p.chromium.launch(**kw); pg = b.new_page(viewport={'width': VW, 'height': VH}, is_mobile=VW < 600, has_touch=VW < 600, device_scale_factor=2 if VW < 600 else 1); errs = []
-    pg.on('pageerror', lambda e: errs.append(str(e)[:300])); pg.on('console', lambda m: errs.append(m.text[:300]) if m.type in ('error', 'warning') and 'Delorean' in m.text else None)
+    pg.on('pageerror', lambda e: errs.append(str(e)[:300])); pg.on('console', lambda m: errs.append(m.text[:300]) if m.type in ('error', 'warning') and 'Timeslip' in m.text else None)
     pg.goto(url, wait_until='domcontentloaded', timeout=60000); pg.wait_for_timeout(2500 if PAGE.startswith('http') else 400)
     before = pg.evaluate("document.body.innerText.length")
     pg.evaluate("window.__waybackOptions = {era:'now', splash:false, dialup:false}")

@@ -1,5 +1,5 @@
 /*!
- * Delorean. Turn the era dial on any web page: 1985 BBS, 1993, 1996, 1999 GeoCities, 2002,
+ * Timeslip. Turn the era dial on any web page: 1985 BBS, 1993, 1996, 1999 GeoCities, 2002,
  * 2006, 2009, 2014, now, and two guesses at 2030 and 2040.
  * No servers, no AI, no dependencies. Runs as a Chrome extension or a bookmarklet.
  * Running it a second time on the same page undoes it. Source: src/ (this file is generated).
@@ -837,7 +837,7 @@ function applyStyle(E, S, first) {
   if (prop('raw')) {                                     // the page as it is, with things laid over it
     style.textContent = KEYFRAMES + '@layer wbftop{' + I(prop('css').call(S)) + '}';
     TOP = el('div', 'wbf-keep wbf-top'); SIDE = el('div', 'wbf-keep wbf-side'); FOOT = el('div', 'wbf-keep wbf-foot');
-    try { prop('build').call(S, { top: TOP, side: SIDE, foot: FOOT }); } catch (e) { if (w.console) console.warn('Delorean:', e); }
+    try { prop('build').call(S, { top: TOP, side: SIDE, foot: FOOT }); } catch (e) { if (w.console) console.warn('Timeslip:', e); }
     var rt = prop('title'); doc.title = rt ? rt.call(S, origTitle) : origTitle;
     if (snd.on) { if (E.year < 1993) stopMusic(); else playMusic(prop('tune') || 'ambient'); }
     if (bar) bar.update();
@@ -861,7 +861,7 @@ function applyStyle(E, S, first) {
   if (prop('dither')) root.setAttribute('data-wbf-dither', prop('dither'));
   if (prop('pageoff')) root.setAttribute('data-wbf-pageoff', '1');        // the page itself is shown only on request
   if (prop('side')) root.style.setProperty('--wbf-side', prop('side') + 'px');
-  try { prop('build').call(S, { top: TOP, side: narrow ? TOP : SIDE, foot: FOOT }); } catch (e) { if (w.console) console.warn('Delorean:', e); }
+  try { prop('build').call(S, { top: TOP, side: narrow ? TOP : SIDE, foot: FOOT }); } catch (e) { if (w.console) console.warn('Timeslip:', e); }
   if (!narrow && SIDE.childNodes.length) {
     doc.body.appendChild(SIDE);
     root.classList.add('wbf-has-side');
@@ -1018,7 +1018,7 @@ function makeBar() {
     // phones: the essentials only, with the style button as just its arrow
     '.bar.small .name,.bar.small .real,.bar.small .never,.bar.small .sep,.bar.small .sn{display:none}.bar.small .when{width:56px}.bar.small .style{width:40px;padding:5px 0;justify-content:center}.bar.small{gap:2px}.bar.small button,.bar.small a{min-width:36px;min-height:36px}' +
     '</style>' +
-    '<div class="bar" role="toolbar" aria-label="Delorean era dial">' +
+    '<div class="bar" role="toolbar" aria-label="Timeslip era dial">' +
       '<button class="prev" title="Earlier era  [" aria-label="Earlier era">\u25C0</button>' +
       '<div class="when" aria-live="polite"><span class="year"></span><span class="name"></span></div>' +
       '<button class="next" title="Later era  ]" aria-label="Later era">\u25B6</button>' +
@@ -1027,7 +1027,7 @@ function makeBar() {
       '<span class="sep"></span>' +
       '<button class="music" title="Music" aria-pressed="false">\u266A</button>' +
       '<a class="real" target="_blank" rel="noopener" title="Open the Internet Archive\u2019s real capture of this page"></a>' +
-      '<button class="never" title="Never run Delorean on this site">Never here</button>' +
+      '<button class="never" title="Never run Timeslip on this site">Never here</button>' +
       '<button class="quit" title="Back to the present (turn the filter off)" aria-label="Turn the filter off">\u2715</button>' +
     '</div>';
   var $ = function (q) { return sh.querySelector(q); };

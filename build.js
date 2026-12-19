@@ -1,11 +1,11 @@
 // Build: src/NN-*.js -> wayback.js (readable, one file), dist/wayback.min.js, dist/bookmarklet.txt,
-// extension/wayback.js, dist/delorean-extension.zip, and index.html from index.template.html.
+// extension/wayback.js, dist/timeslip-extension.zip, and index.html from index.template.html.
 const fs = require('fs');
 const path = require('path');
 const at = (...p) => path.join(__dirname, ...p);
 
 const banner = `/*!
- * Delorean. Turn the era dial on any web page: 1985 BBS, 1993, 1996, 1999 GeoCities, 2002,
+ * Timeslip. Turn the era dial on any web page: 1985 BBS, 1993, 1996, 1999 GeoCities, 2002,
  * 2006, 2009, 2014, now, and two guesses at 2030 and 2040.
  * No servers, no AI, no dependencies. Runs as a Chrome extension or a bookmarklet.
  * Running it a second time on the same page undoes it. Source: src/ (this file is generated).
@@ -38,9 +38,9 @@ async function minify(code) {
     fs.writeFileSync(at('index.html'), html);
   }
   try {
-    const zip = at('dist/delorean-extension.zip');
+    const zip = at('dist/timeslip-extension.zip');
     if (fs.existsSync(zip)) fs.unlinkSync(zip);
-    require('child_process').execSync('zip -qr ../dist/delorean-extension.zip . -x ".*"', { cwd: at('extension') });
+    require('child_process').execSync('zip -qr ../dist/timeslip-extension.zip . -x ".*"', { cwd: at('extension') });
   } catch (e) { console.log('zip skipped:', e.message.split('\n')[0]); }
   console.log(`${parts.length} source files -> wayback.js ${Math.round(src.length / 1024)} KB, min ${Math.round(min.length / 1024)} KB, bookmarklet ${Math.round(bookmarklet.length / 1024)} KB`);
 })();

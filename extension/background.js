@@ -1,4 +1,4 @@
-// Delorean: background service worker.
+// Timeslip: background service worker.
 // Click the toolbar button (or Alt+Shift+G) to toggle the filter on the current tab. With live
 // live mode on, auto.js asks for it on every page load, except on the sites listed as exceptions.
 
@@ -30,7 +30,7 @@ async function isOn(tabId) {
 async function showState(tabId, era) {
   await chrome.action.setBadgeBackgroundColor({ tabId, color: '#ff00aa' });
   await chrome.action.setBadgeText({ tabId, text: era ? (LABEL[era] || 'on') : '' });
-  await chrome.action.setTitle({ tabId, title: era ? 'Back to the present (turn the filter off)' : 'Delorean: change this page\u2019s era' });
+  await chrome.action.setTitle({ tabId, title: era ? 'Back to the present (turn the filter off)' : 'Timeslip: change this page\u2019s era' });
 }
 
 // auto = true when a page load asked for it (live mode): never toggles off, and skips splash screens.
@@ -58,14 +58,14 @@ async function runNow(tabId, auto) {
     if (!auto) {
       await chrome.action.setBadgeBackgroundColor({ tabId, color: '#888888' });
       await chrome.action.setBadgeText({ tabId, text: 'n/a' });
-      await chrome.action.setTitle({ tabId, title: 'Delorean can\u2019t run on this page' });
+      await chrome.action.setTitle({ tabId, title: 'Timeslip can\u2019t run on this page' });
     }
     return false;
   }
 }
 
 // ---- Following links ------------------------------------------------------------------------------
-// A tab where you switched Delorean on keeps it on as you click through to further pages, until you
+// A tab where you switched Timeslip on keeps it on as you click through to further pages, until you
 // switch it off. Chrome lets a click-granted tab be changed only while it stays on the same site;
 // going on to other sites needs the all-sites permission (the "other sites too" option, or live mode).
 // Session storage is cleared when the browser quits. Safari before 16.4 lacks it: keep it in memory there.

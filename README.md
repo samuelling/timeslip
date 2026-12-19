@@ -1,4 +1,6 @@
-# Delorean
+# Timeslip
+
+(Formerly called Delorean.)
 
 Put an era dial on any web page and turn it. The page keeps its own words, links and pictures; everything else changes decade. It runs live in your browser with no server, no AI and no dependencies.
 
@@ -56,11 +58,11 @@ The page is restored exactly as it was.
 
 ## Chrome extension
 
-The extension lives in `extension/`; `dist/delorean-extension.zip` is the same folder zipped.
+The extension lives in `extension/`; `dist/timeslip-extension.zip` is the same folder zipped.
 
 1. Open `chrome://extensions` and switch on **Developer mode**.
 2. Click **Load unpacked** and choose the `extension` folder (or the unzipped download).
-3. Pin **Delorean**, open any site, and click the rainbow **D**.
+3. Pin **Timeslip**, open any site, and click the rainbow **T**.
 
 Right-click the button and choose **Options** for the starting era, how styles are chosen, the extras, and **live mode**, which applies the filter to every page as you browse.
 
@@ -78,7 +80,7 @@ The same extension runs in Safari through Apple's converter. See [safari/README.
 
 ## Bookmarklet
 
-Open `index.html`, drag the **Delorean** button to your bookmarks bar, then click it on any site. Sites with a strict Content Security Policy (GitHub, some banks) block bookmarklets; use the extension there.
+Open `index.html`, drag the **Timeslip** button to your bookmarks bar, then click it on any site. Sites with a strict Content Security Policy (GitHub, some banks) block bookmarklets; use the extension there.
 
 ## How it works
 

@@ -6,7 +6,7 @@ cd "$here/.."
 node build.js >/dev/null 2>&1 || true            # refresh extension/wayback.js if node is installed
 xcrun safari-web-extension-converter extension \
   --project-location "$here" \
-  --app-name Delorean \
-  --bundle-identifier org.linglab.Delorean \
+  --app-name Timeslip \
+  --bundle-identifier org.linglab.Timeslip \
   --swift --force --no-open
-echo "Project: $here/Delorean/Delorean.xcodeproj"
+echo "Project: $here/Timeslip/Timeslip.xcodeproj"

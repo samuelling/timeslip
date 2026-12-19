@@ -8,5 +8,5 @@
   <rect width="128" height="128" fill="url(#r)"/>
   <rect x="12" y="12" width="104" height="104" fill="#000022"/>
   <circle cx="26" cy="28" r="3" fill="#fff"/><circle cx="100" cy="24" r="2.5" fill="#9cf"/><circle cx="98" cy="100" r="3" fill="#ff9"/><circle cx="30" cy="98" r="2" fill="#fff"/>
-  <path fill-rule="evenodd" d="M36 36 H66 C88 36 98 48 98 64 C98 80 88 92 66 92 H36 Z M52 50 V78 H64 C76 78 82 72 82 64 C82 56 76 50 64 50 Z" fill="#ffff00" stroke="#ff00aa" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M32 34 H96 V52 H73 V96 H55 V52 H32 Z" fill="#ffff00" stroke="#ff00aa" stroke-width="4" stroke-linejoin="round"/>
 </svg>

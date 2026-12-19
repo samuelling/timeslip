@@ -204,7 +204,7 @@ function applyStyle(E, S, first) {
   if (prop('raw')) {                                     // the page as it is, with things laid over it
     style.textContent = KEYFRAMES + '@layer wbftop{' + I(prop('css').call(S)) + '}';
     TOP = el('div', 'wbf-keep wbf-top'); SIDE = el('div', 'wbf-keep wbf-side'); FOOT = el('div', 'wbf-keep wbf-foot');
-    try { prop('build').call(S, { top: TOP, side: SIDE, foot: FOOT }); } catch (e) { if (w.console) console.warn('Delorean:', e); }
+    try { prop('build').call(S, { top: TOP, side: SIDE, foot: FOOT }); } catch (e) { if (w.console) console.warn('Timeslip:', e); }
     var rt = prop('title'); doc.title = rt ? rt.call(S, origTitle) : origTitle;
     if (snd.on) { if (E.year < 1993) stopMusic(); else playMusic(prop('tune') || 'ambient'); }
     if (bar) bar.update();
@@ -228,7 +228,7 @@ function applyStyle(E, S, first) {
   if (prop('dither')) root.setAttribute('data-wbf-dither', prop('dither'));
   if (prop('pageoff')) root.setAttribute('data-wbf-pageoff', '1');        // the page itself is shown only on request
   if (prop('side')) root.style.setProperty('--wbf-side', prop('side') + 'px');
-  try { prop('build').call(S, { top: TOP, side: narrow ? TOP : SIDE, foot: FOOT }); } catch (e) { if (w.console) console.warn('Delorean:', e); }
+  try { prop('build').call(S, { top: TOP, side: narrow ? TOP : SIDE, foot: FOOT }); } catch (e) { if (w.console) console.warn('Timeslip:', e); }
   if (!narrow && SIDE.childNodes.length) {
     doc.body.appendChild(SIDE);
     root.classList.add('wbf-has-side');

@@ -33,7 +33,7 @@ function makeBar() {
     // phones: the essentials only, with the style button as just its arrow
     '.bar.small .name,.bar.small .real,.bar.small .never,.bar.small .sep,.bar.small .sn{display:none}.bar.small .when{width:56px}.bar.small .style{width:40px;padding:5px 0;justify-content:center}.bar.small{gap:2px}.bar.small button,.bar.small a{min-width:36px;min-height:36px}' +
     '</style>' +
-    '<div class="bar" role="toolbar" aria-label="Delorean era dial">' +
+    '<div class="bar" role="toolbar" aria-label="Timeslip era dial">' +
       '<button class="prev" title="Earlier era  [" aria-label="Earlier era">\u25C0</button>' +
       '<div class="when" aria-live="polite"><span class="year"></span><span class="name"></span></div>' +
       '<button class="next" title="Later era  ]" aria-label="Later era">\u25B6</button>' +
@@ -42,7 +42,7 @@ function makeBar() {
       '<span class="sep"></span>' +
       '<button class="music" title="Music" aria-pressed="false">\u266A</button>' +
       '<a class="real" target="_blank" rel="noopener" title="Open the Internet Archive\u2019s real capture of this page"></a>' +
-      '<button class="never" title="Never run Delorean on this site">Never here</button>' +
+      '<button class="never" title="Never run Timeslip on this site">Never here</button>' +
       '<button class="quit" title="Back to the present (turn the filter off)" aria-label="Turn the filter off">\u2715</button>' +
     '</div>';
   var $ = function (q) { return sh.querySelector(q); };

@@ -1,6 +1,6 @@
 # nytimes.com, 1996 to 2026: a study in how web pages changed
 
-The era dial in Delorean is tuned against one long-lived site. These are measurements taken from the
+The era dial in Timeslip is tuned against one long-lived site. These are measurements taken from the
 Internet Archive's captures of the nytimes.com front page, one per year where a capture loaded, on 18 Dec 2026.
 Each row is a count over the archived HTML as served (before any script runs).
 

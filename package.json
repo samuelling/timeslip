@@ -1,5 +1,5 @@
 {
-  "name": "delorean",
+  "name": "timeslip",
   "version": "1.0.0",
   "description": "Dress any web page like it's 1998 on GeoCities, live, in your browser. No server, no AI, no dependencies.",
   "main": "build.js",

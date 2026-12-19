@@ -77,7 +77,7 @@ async function init() {
       const ok = await chrome.permissions.request(ALL_SITES);     // must run straight from the click
       if (!ok) { $('followAll').checked = false; say('Left off: permission was not granted.'); return; }
       await chrome.storage.sync.set({ followAll: true, follow: true }); $('follow').checked = true;
-      say('On. Delorean now follows you from site to site.');
+      say('On. Timeslip now follows you from site to site.');
     } else {
       await chrome.storage.sync.set({ followAll: false });
       if (!$('always').checked) await chrome.permissions.remove(ALL_SITES);
