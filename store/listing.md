@@ -38,7 +38,7 @@ Follow links and stay in the era as you browse. Optional era sounds, from modem 
 
 Private by design: Timeslip has no account, no server, no tracking and no AI. Everything happens inside Safari on your device, and nothing about the pages you visit leaves it.
 
-To start, open Safari's settings, turn on Timeslip under Extensions, then click the rainbow T in the toolbar on any page.
+To start, open Safari's settings, turn on Timeslip under Extensions, then click the orange T in the toolbar on any page.
 
 **Keywords (100):**
 retro,web,history,geocities,90s,nostalgia,bbs,time machine,vintage,y2k,internet,theme,style,safari
@@ -46,7 +46,7 @@ retro,web,history,geocities,90s,nostalgia,bbs,time machine,vintage,y2k,internet,
 **What's New (1.0.0):** First release.
 
 **Review notes:**
-Timeslip is a Safari web extension; the app only explains how to turn it on. To test: open Safari › Settings › Extensions, tick Timeslip and allow it on all websites, open any page (for example https://www.wikipedia.org or https://linglab.org/timeslip/), click the rainbow T in Safari's toolbar, and use the dial at the bottom of the page (arrows or dots) to change the year. The style button changes the look within a year. Nothing requires an account.
+Timeslip is a Safari web extension; the app only explains how to turn it on. To test: open Safari › Settings › Extensions, tick Timeslip and allow it on all websites, open any page (for example https://www.wikipedia.org or https://linglab.org/timeslip/), click the orange T in Safari's toolbar, and use the dial at the bottom of the page (arrows or dots) to change the year. The style button changes the look within a year. Nothing requires an account.
 
 ## Chrome Web Store
 - **Single purpose:** Restyle the current web page to look as it would in another era of the web, on request.

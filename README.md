@@ -62,7 +62,7 @@ The extension lives in `extension/`; `dist/timeslip-extension.zip` is the same f
 
 1. Open `chrome://extensions` and switch on **Developer mode**.
 2. Click **Load unpacked** and choose the `extension` folder (or the unzipped download).
-3. Pin **Timeslip**, open any site, and click the rainbow **T**.
+3. Pin **Timeslip**, open any site, and click the orange **T**.
 
 Right-click the button and choose **Options** for the starting era, how styles are chosen, the extras, and **live mode**, which applies the filter to every page as you browse.
 
