@@ -2,7 +2,7 @@
 
 ## App Store (Safari extension: Mac, then iPhone and iPad)
 
-- **Name:** Timeslip (fallback if taken: Timeslip: Web Time Machine)
+- **Name:** Timeslip: Web Time Machine ("Timeslip" alone was taken). App Store Connect app ID 6849721629; submitted 20 Dec 2026, Mac and iPhone/iPad 1.0.0 (1), all regions except China mainland
 - **Subtitle (30):** Turn any web page back in time
 - **Category:** Utilities (secondary: Entertainment)
 - **Price:** Free. No in-app purchases.
