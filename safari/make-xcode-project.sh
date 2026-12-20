@@ -37,26 +37,30 @@ for d in glob.glob(os.path.join(P, '**', 'AppIcon.appiconset'), recursive=True):
     for f in os.listdir(d): os.remove(os.path.join(d, f))
     for f in os.listdir(os.path.join(APP, 'AppIcon.appiconset')):
         shutil.copyfile(os.path.join(APP, 'AppIcon.appiconset', f), os.path.join(d, f))
-# 3. Build settings
-pb = glob.glob(os.path.join(P, '*.xcodeproj', 'project.pbxproj'))[0]
-s = open(pb).read()
-s = re.sub(r'\n\s*DEVELOPMENT_TEAM = [^;]*;', '', s)
-s = re.sub(r'(buildSettings = \{\n)', r'\1\t\t\t\tDEVELOPMENT_TEAM = %s;\n' % os.environ['TEAM'], s)
-s = re.sub(r'MARKETING_VERSION = [^;]*;', 'MARKETING_VERSION = %s;' % os.environ['VERSION'], s)
-s = re.sub(r'CURRENT_PROJECT_VERSION = [^;]*;', 'CURRENT_PROJECT_VERSION = %s;' % os.environ['BUILD'], s)
-def app_keys(m):
-    block = m.group(0)
-    if 'GENERATE_INFOPLIST_FILE = YES' in block and 'Extension' not in block and 'INFOPLIST_KEY_ITSAppUsesNonExemptEncryption' not in block:
-        block = block.replace('GENERATE_INFOPLIST_FILE = YES;', 'GENERATE_INFOPLIST_FILE = YES;\n\t\t\t\tINFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;\n\t\t\t\tINFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";')
-    return block
-s = re.sub(r'buildSettings = \{.*?\n\t\t\t\};', app_keys, s, flags=re.S)
+# 3. Build settings (classic project.pbxproj, or the JSON-style project.xcproj of newer Xcode)
+team, ver, build = os.environ['TEAM'], os.environ['VERSION'], os.environ['BUILD']
+files = glob.glob(os.path.join(P, '*.xcodeproj', 'project.pbxproj')) + glob.glob(os.path.join(P, '*.xcodeproj', 'project.xcproj'))
+pb = files[0]; s = open(pb).read()
+if pb.endswith('.xcproj'):
+    s = re.sub(r'\n\s*"DEVELOPMENT_TEAM": "[^"]*",', '', s)
+    s = re.sub(r'(\n(\s*)"CODE_SIGN_STYLE": "Automatic",)', lambda m: m.group(1) + '\n' + m.group(2) + '"DEVELOPMENT_TEAM": "%s",' % team, s)
+    s = re.sub(r'"MARKETING_VERSION": "[^"]*"', '"MARKETING_VERSION": "%s"' % ver, s)
+    s = re.sub(r'"CURRENT_PROJECT_VERSION": "[^"]*"', '"CURRENT_PROJECT_VERSION": "%s"' % build, s)
+    if 'ITSAppUsesNonExemptEncryption' not in s:
+        s = re.sub(r'(\n(\s*)"INFOPLIST_KEY_CFBundleDisplayName": "Timeslip",)', lambda m: m.group(1) + '\n' + m.group(2) + '"INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",\n' + m.group(2) + '"INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.utilities",', s)
+else:
+    s = re.sub(r'\n\s*DEVELOPMENT_TEAM = [^;]*;', '', s)
+    s = re.sub(r'(buildSettings = \{\n)', r'\1\t\t\t\tDEVELOPMENT_TEAM = %s;\n' % team, s)
+    s = re.sub(r'MARKETING_VERSION = [^;]*;', 'MARKETING_VERSION = %s;' % ver, s)
+    s = re.sub(r'CURRENT_PROJECT_VERSION = [^;]*;', 'CURRENT_PROJECT_VERSION = %s;' % build, s)
+    def app_keys(m):
+        block = m.group(0)
+        if 'GENERATE_INFOPLIST_FILE = YES' in block and 'Extension' not in block and 'ITSAppUsesNonExemptEncryption' not in block:
+            block = block.replace('GENERATE_INFOPLIST_FILE = YES;', 'GENERATE_INFOPLIST_FILE = YES;\n\t\t\t\tINFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;\n\t\t\t\tINFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";')
+        return block
+    s = re.sub(r'buildSettings = \{.*?\n\t\t\t\};', app_keys, s, flags=re.S)
 open(pb, 'w').write(s)
-print('version', os.environ['VERSION'], 'build', os.environ['BUILD'], '| windows', len(main), '| team set in', s.count('DEVELOPMENT_TEAM ='), 'configs')
+print('version', ver, 'build', build, '| windows', len(main), '| team set in', s.count('DEVELOPMENT_TEAM'), 'places | export key in', s.count('ITSAppUsesNonExemptEncryption'), '|', os.path.basename(pb))
 PY
-# Info.plist files written by the converter (older Xcode) get the same two keys
-for pl in $(find "$P" -name Info.plist -path '*App*' ! -path '*Extension*'); do
-  /usr/libexec/PlistBuddy -c 'Add :ITSAppUsesNonExemptEncryption bool false' "$pl" 2>/dev/null || true
-  /usr/libexec/PlistBuddy -c 'Add :LSApplicationCategoryType string public.app-category.utilities' "$pl" 2>/dev/null || true
-done
 echo "Project: $P/Timeslip.xcodeproj"
 xcodebuild -list -project "$P/Timeslip.xcodeproj" | sed -n '/Schemes/,$p'
