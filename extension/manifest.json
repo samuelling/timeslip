@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Timeslip",
-  "version": "0.3.1",
+  "version": "1.0.0",
   "description": "Turn the era dial on any web page, from a 1985 bulletin board to a guess at 2126, with several styles per era matched to the site.",
   "icons": {
     "16": "icons/icon16.png",
