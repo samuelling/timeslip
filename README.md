@@ -4,7 +4,7 @@
 
 Put an era dial on any web page and turn it. The page keeps its own words, links and pictures; everything else changes decade. It runs live in your browser with no server, no AI and no dependencies.
 
-It is free, and comes as a **[Safari extension for iPhone and iPad](https://apps.apple.com/app/timeslip-web-time-machine/id6849721629)** on the App Store, a **Chrome extension** (one toolbar button, works everywhere) and a **bookmarklet**. All run the same script.
+It is free, and comes as a **[Safari extension for iPhone and iPad](https://apps.apple.com/app/timeslip-web-time-machine/id6849721629)** on the App Store, a **[Chrome extension](https://chromewebstore.google.com/detail/mbbfknnbkpfamiineiebiigggeboenfa)** (one toolbar button, works everywhere) and a **bookmarklet**. All run the same script.
 
 | Stop | Era | Styles (the first is the all-purpose one) |
 |---|---|---|
@@ -58,7 +58,7 @@ The page is restored exactly as it was.
 
 ## Chrome extension
 
-The extension lives in `extension/`; `dist/timeslip-extension.zip` is the same folder zipped.
+Free on the [Chrome Web Store](https://chromewebstore.google.com/detail/mbbfknnbkpfamiineiebiigggeboenfa). To load it by hand instead: the extension lives in `extension/`; `dist/timeslip-extension.zip` is the same folder zipped.
 
 1. Open `chrome://extensions` and switch on **Developer mode**.
 2. Click **Load unpacked** and choose the `extension` folder (or the unzipped download).
@@ -116,6 +116,5 @@ python3 tools/test/styles.py "$PWD" /tmp/shots https://example.com flat,after # 
 
 ## Ideas
 
-- A Chrome Web Store listing
 - A page with its own address bar that shows any site through the dial, for phones
 - More stops and styles: a 2004 photo-sharing site, a 1997 push channel, Talkomatic chat for 1973

@@ -50,8 +50,8 @@ Timeslip is a Safari web extension; the app only explains how to turn it on. To 
 
 ## Chrome Web Store
 
-- **Item ID:** mbbfknnbkpfamiineiebiigggeboenfa; 1.0.0 submitted for review 22 Dec 2026
-- **Store page (once approved):** https://chromewebstore.google.com/detail/mbbfknnbkpfamiineiebiigggeboenfa
+- **Item ID:** mbbfknnbkpfamiineiebiigggeboenfa; 1.0.0 submitted and live 22 Dec 2026
+- **Store page:** https://chromewebstore.google.com/detail/mbbfknnbkpfamiineiebiigggeboenfa
 - **Single purpose:** Restyle the current web page to look as it would in another era of the web, on request.
 - **activeTab:** to restyle the tab the user clicks the toolbar button on.
 - **scripting:** to inject the restyling script into that tab.
