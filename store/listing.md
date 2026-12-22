@@ -49,6 +49,9 @@ retro,web,history,geocities,90s,nostalgia,bbs,time machine,vintage,y2k,internet,
 Timeslip is a Safari web extension; the app only explains how to turn it on. To test: open Safari › Settings › Extensions, tick Timeslip and allow it on all websites, open any page (for example https://www.wikipedia.org or https://linglab.org/timeslip/), click the orange T in Safari's toolbar, and use the dial at the bottom of the page (arrows or dots) to change the year. The style button changes the look within a year. Nothing requires an account.
 
 ## Chrome Web Store
+
+- **Item ID:** mbbfknnbkpfamiineiebiigggeboenfa; 1.0.0 submitted for review 22 Dec 2026
+- **Store page (once approved):** https://chromewebstore.google.com/detail/mbbfknnbkpfamiineiebiigggeboenfa
 - **Single purpose:** Restyle the current web page to look as it would in another era of the web, on request.
 - **activeTab:** to restyle the tab the user clicks the toolbar button on.
 - **scripting:** to inject the restyling script into that tab.
