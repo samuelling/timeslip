@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Timeslip</title>
+<meta name="description" content="Put an era dial on any web page and turn it. Free for Safari on iPhone and iPad, and for Chrome.">
+<meta name="apple-itunes-app" content="app-id=6849721629">
 <link rel="icon" href="assets/icon-128.png">
 <style>
   :root { --ink:#1b1b1f; --muted:#62626b; --line:#e2e2e8; --card:#fff; --bg:#f7f7f9; --accent:#b8007a; --chip:#eeeef2 }
@@ -65,6 +67,14 @@
   ol.steps > li:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(184,0,122,.18) }
   ol.steps > li::before { background:linear-gradient(135deg, #ff2fa8, #7a1fd6) }
   .btn { background:linear-gradient(90deg, #ff2fa8, #7a1fd6) }
+  .apps { display:grid; grid-template-columns:auto 1fr; gap:36px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px; margin-top:32px }
+  .apps h2 { margin-top:0 }
+  .apps .shots { display:flex; gap:14px }
+  .apps .shots img { display:block; width:170px; height:auto; border-radius:22px; border:1px solid var(--line) }
+  .apps ol { padding-left:20px; margin:14px 0 }
+  .apps li { margin:6px 0 }
+  .apps .btn { font-size:17px; padding:12px 22px; margin:6px 0 }
+  @media (max-width:820px) { .apps { grid-template-columns:1fr; padding:20px; gap:22px } .apps .shots { justify-content:center } .apps .shots img { width:calc(50% - 7px); max-width:170px } }
   @media (prefers-reduced-motion: reduce) { .grid, .stars, .film div, .cta .go, .hero h1 span { animation:none } .odo i b { transition:none } }
 </style>
 </head>
@@ -76,10 +86,25 @@
   <div class="odo" id="odo" aria-hidden="true"><i><b>1</b></i><i><b>9</b></i><i><b>3</b></i><i><b>4</b></i></div>
   <p class="what" id="what" aria-hidden="true">a drawer of index cards</p>
   <p class="sub">Put an era dial on any web page and turn it, from a 1934 card index and a 1969 Teletype to three guesses at 2030, 2040 and 2126. Every era has several styles, matched to the kind of site you are on. It runs entirely in your browser: no server, no AI.</p>
-  <div class="cta"><a class="go" href="dist/timeslip-extension.zip" download>Chrome extension</a><a class="go" href="#safari">Safari bookmark</a><a class="alt" href="#tryhere" id="tryhero">Try it on this page</a></div>
+  <div class="cta"><a class="go" href="https://apps.apple.com/app/timeslip-web-time-machine/id6849721629">Free for iPhone and iPad</a><a class="go" href="#chrome">Free for Chrome</a><a class="alt" href="#tryhere" id="tryhero">Try it on this page</a></div>
 </header>
 <div class="film" aria-label="One news page in every era"><div><figure><img src="assets/era-1934.jpg" alt="The same page in 1934" loading="lazy" width="330" height="210"><figcaption>1934</figcaption></figure><figure><img src="assets/era-1969.jpg" alt="The same page in 1969" loading="lazy" width="330" height="210"><figcaption>1969</figcaption></figure><figure><img src="assets/era-1973.jpg" alt="The same page in 1973" loading="lazy" width="330" height="210"><figcaption>1973</figcaption></figure><figure><img src="assets/era-1985.jpg" alt="The same page in 1985" loading="lazy" width="330" height="210"><figcaption>1985</figcaption></figure><figure><img src="assets/era-1993.jpg" alt="The same page in 1993" loading="lazy" width="330" height="210"><figcaption>1993</figcaption></figure><figure><img src="assets/era-1996.jpg" alt="The same page in 1996" loading="lazy" width="330" height="210"><figcaption>1996</figcaption></figure><figure><img src="assets/era-1999.jpg" alt="The same page in 1999" loading="lazy" width="330" height="210"><figcaption>1999</figcaption></figure><figure><img src="assets/era-2000.jpg" alt="The same page in 2000" loading="lazy" width="330" height="210"><figcaption>2000</figcaption></figure><figure><img src="assets/era-2002.jpg" alt="The same page in 2002" loading="lazy" width="330" height="210"><figcaption>2002</figcaption></figure><figure><img src="assets/era-2006.jpg" alt="The same page in 2006" loading="lazy" width="330" height="210"><figcaption>2006</figcaption></figure><figure><img src="assets/era-2009.jpg" alt="The same page in 2009" loading="lazy" width="330" height="210"><figcaption>2009</figcaption></figure><figure><img src="assets/era-2011.jpg" alt="The same page in 2011" loading="lazy" width="330" height="210"><figcaption>2011</figcaption></figure><figure><img src="assets/era-2014.jpg" alt="The same page in 2014" loading="lazy" width="330" height="210"><figcaption>2014</figcaption></figure><figure><img src="assets/era-2020.jpg" alt="The same page in 2020" loading="lazy" width="330" height="210"><figcaption>2020</figcaption></figure><figure><img src="assets/era-2030.jpg" alt="The same page in 2030" loading="lazy" width="330" height="210"><figcaption>2030</figcaption></figure><figure><img src="assets/era-2040.jpg" alt="The same page in 2040" loading="lazy" width="330" height="210"><figcaption>2040</figcaption></figure><figure><img src="assets/era-2126.jpg" alt="The same page in 2126" loading="lazy" width="330" height="210"><figcaption>2126</figcaption></figure><figure><img src="assets/era-2126b.jpg" alt="The same page in 2126" loading="lazy" width="330" height="210"><figcaption>2126</figcaption></figure><figure><img src="assets/era-1934.jpg" alt="The same page in 1934" loading="lazy" width="330" height="210"><figcaption>1934</figcaption></figure><figure><img src="assets/era-1969.jpg" alt="The same page in 1969" loading="lazy" width="330" height="210"><figcaption>1969</figcaption></figure><figure><img src="assets/era-1973.jpg" alt="The same page in 1973" loading="lazy" width="330" height="210"><figcaption>1973</figcaption></figure><figure><img src="assets/era-1985.jpg" alt="The same page in 1985" loading="lazy" width="330" height="210"><figcaption>1985</figcaption></figure><figure><img src="assets/era-1993.jpg" alt="The same page in 1993" loading="lazy" width="330" height="210"><figcaption>1993</figcaption></figure><figure><img src="assets/era-1996.jpg" alt="The same page in 1996" loading="lazy" width="330" height="210"><figcaption>1996</figcaption></figure><figure><img src="assets/era-1999.jpg" alt="The same page in 1999" loading="lazy" width="330" height="210"><figcaption>1999</figcaption></figure><figure><img src="assets/era-2000.jpg" alt="The same page in 2000" loading="lazy" width="330" height="210"><figcaption>2000</figcaption></figure><figure><img src="assets/era-2002.jpg" alt="The same page in 2002" loading="lazy" width="330" height="210"><figcaption>2002</figcaption></figure><figure><img src="assets/era-2006.jpg" alt="The same page in 2006" loading="lazy" width="330" height="210"><figcaption>2006</figcaption></figure><figure><img src="assets/era-2009.jpg" alt="The same page in 2009" loading="lazy" width="330" height="210"><figcaption>2009</figcaption></figure><figure><img src="assets/era-2011.jpg" alt="The same page in 2011" loading="lazy" width="330" height="210"><figcaption>2011</figcaption></figure><figure><img src="assets/era-2014.jpg" alt="The same page in 2014" loading="lazy" width="330" height="210"><figcaption>2014</figcaption></figure><figure><img src="assets/era-2020.jpg" alt="The same page in 2020" loading="lazy" width="330" height="210"><figcaption>2020</figcaption></figure><figure><img src="assets/era-2030.jpg" alt="The same page in 2030" loading="lazy" width="330" height="210"><figcaption>2030</figcaption></figure><figure><img src="assets/era-2040.jpg" alt="The same page in 2040" loading="lazy" width="330" height="210"><figcaption>2040</figcaption></figure><figure><img src="assets/era-2126.jpg" alt="The same page in 2126" loading="lazy" width="330" height="210"><figcaption>2126</figcaption></figure><figure><img src="assets/era-2126b.jpg" alt="The same page in 2126" loading="lazy" width="330" height="210"><figcaption>2126</figcaption></figure></div></div>
 <main>
+<section class="apps" id="safari">
+  <div class="shots"><img src="assets/iphone-1.jpg" alt="A page turned back to 1999 in Safari on an iPhone" width="400" height="779"><img src="assets/iphone-2.jpg" alt="The same page as a 2011 legal pad" width="400" height="779"></div>
+  <div>
+    <h2>Free for iPhone and iPad</h2>
+    <p class="sub">Timeslip is on the App Store as a Safari extension. No ads, no account, nothing to buy.</p>
+    <a class="btn" href="https://apps.apple.com/app/timeslip-web-time-machine/id6849721629">Get it on the App Store</a>
+    <ol>
+      <li>Open <em>Settings &rsaquo; Apps &rsaquo; Safari &rsaquo; Extensions &rsaquo; Timeslip</em> and turn it on.</li>
+      <li>Under <em>Permissions</em>, allow it on all websites, or ask each time.</li>
+      <li>In Safari, tap the page menu beside the address and choose <em>Timeslip</em>. The dial appears at the bottom; tap its arrows to travel.</li>
+    </ol>
+    <p class="note">Needs iOS or iPadOS 17 or later. A free Safari version for Mac is on its way; until then, use the bookmark below.</p>
+  </div>
+</section>
+
 <h2>Try it here first</h2>
 <p class="sub">No install needed.</p>
 <a href="demo.html"><button type="button">Open a sample modern site</button></a>
@@ -87,7 +112,7 @@
 
 <div class="two">
 <section>
-<h2>Chrome extension</h2>
+<h2 id="chrome">Free for Chrome</h2>
 <p class="sub">One button in the toolbar. Works on every site, including the ones that block bookmarklets.</p>
 <ol class="steps">
   <li><b>Download it</b>
@@ -106,8 +131,8 @@
 
 </section>
 <section>
-<h2 id="safari">Safari and everything else</h2>
-<p class="sub">A bookmark that does the same thing. Nothing to install; works in Safari, Firefox and on phones.</p>
+<h2 id="bookmark">Any other browser</h2>
+<p class="sub">A free bookmark that does the same thing. Nothing to install; works in Safari on a Mac, Firefox and other phones.</p>
 <ol class="steps">
   <li><b>Drag this button to your bookmarks bar</b>
     <a class="btn bm" href="{{BOOKMARKLET}}">Timeslip</a></li>
@@ -118,12 +143,12 @@
   <li><b>Turn the dial</b>
     The same bar appears: arrows or <code>[</code> <code>]</code> for the era, <em>&#8635;</em> or <code>\</code> for the style, plus music and the Internet Archive link.</li>
   <li><b>Good to know</b>
-    A bookmark works one page at a time, so click it again after following a link. A few sites (GitHub, some banks) block bookmarks like this; the Chrome extension has neither limit.</li>
+    A bookmark works one page at a time, so click it again after following a link. A few sites (GitHub, some banks) block bookmarks like this; the Chrome extension and the iPhone and iPad app have neither limit.</li>
 </ol>
 </section>
 </div>
 <p class="note">How the eras were tuned: <a href="https://github.com/samuelling/timeslip/blob/main/docs/nytimes-study.md">a study of nytimes.com from 1996 to 2026</a>.</p>
-<p class="note">On a phone: bookmark this page, then edit the bookmark and replace its address with the contents of <a href="dist/bookmarklet.txt">bookmarklet.txt</a>.</p>
+<p class="note">On an Android phone: bookmark this page, then edit the bookmark and replace its address with the contents of <a href="dist/bookmarklet.txt">bookmarklet.txt</a>.</p>
 <p class="note"><a href="privacy.html">Privacy</a>: Timeslip collects nothing. It runs in your browser and sends nothing anywhere.</p>
 
 </main>

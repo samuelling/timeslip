@@ -4,7 +4,7 @@
 
 Put an era dial on any web page and turn it. The page keeps its own words, links and pictures; everything else changes decade. It runs live in your browser with no server, no AI and no dependencies.
 
-It comes as a **Chrome extension** (one toolbar button, works everywhere) and as a **bookmarklet**. Both run the same script.
+It is free, and comes as a **[Safari extension for iPhone and iPad](https://apps.apple.com/app/timeslip-web-time-machine/id6849721629)** on the App Store, a **Chrome extension** (one toolbar button, works everywhere) and a **bookmarklet**. All run the same script.
 
 | Stop | Era | Styles (the first is the all-purpose one) |
 |---|---|---|
@@ -76,6 +76,8 @@ Right-click the button and choose **Options** for the starting era, how styles a
 
 ## Safari (Mac, iPhone, iPad)
 
+Free on the [App Store](https://apps.apple.com/app/timeslip-web-time-machine/id6849721629) for iPhone and iPad (iOS 17 or later). The Mac version is awaiting App Review.
+
 The same extension runs in Safari through Apple's converter. See [safari/README.md](safari/README.md).
 
 ## Bookmarklet
@@ -114,6 +116,6 @@ python3 tools/test/styles.py "$PWD" /tmp/shots https://example.com flat,after # 
 
 ## Ideas
 
-- A Chrome Web Store and App Store listing
+- A Chrome Web Store listing
 - A page with its own address bar that shows any site through the dial, for phones
 - More stops and styles: a 2004 photo-sharing site, a 1997 push channel, Talkomatic chat for 1973
